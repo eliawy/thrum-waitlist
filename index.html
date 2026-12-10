@@ -1,197 +1,299 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>THRUM · Join the waitlist</title>
-<meta name="description" content="THRUM mixes your personal afternoon shot from how you slept and trained, and explains every dose. Join the waitlist.">
-<meta name="theme-color" content="#0b0b0d">
-<meta property="og:title" content="THRUM · Every dose, explained.">
-<meta property="og:description" content="A home machine that mixes your afternoon shot from how you slept and trained.">
-<meta property="og:image" content="media/machine-reveal-poster.jpg">
-<link rel="preload" href="fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="machine.glb" as="fetch" crossorigin>
-<link rel="stylesheet" href="styles.css">
-<script src="config.js"></script>
-<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>THRUM · Your watch already knows. Now your drink does too.</title>
+  <meta name="description" content="THRUM turns last night's sleep and training data into today's afternoon shot, and explains every dose. Sharp today. Ready tomorrow. Join the Zurich pilot waitlist.">
+  <meta name="theme-color" content="#0a0b0e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="THRUM · Sharp today. Ready tomorrow.">
+  <meta property="og:description" content="Your watch already knows. Now your drink does too. Join the THRUM waitlist for the Zurich pilot.">
+  <meta property="og:image" content="assets/img/machine-glass.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero-machine-poster.webp" as="image">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-<header class="bar" id="bar">
-  <a class="th-name" href="#top">THRUM</a>
-  <a class="btn btn--primary btn--sm" href="#join" data-open-sheet>Join the waitlist</a>
-</header>
+  <header class="nav" id="nav">
+    <a class="wordmark" href="#top" aria-label="THRUM home"><span class="wm" data-text="thrum">thrum</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#machine">Machine</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-sm" href="#join">Join the waitlist</a>
+  </header>
 
-<main id="top">
-  <!-- Chapter 1 · Studio: the machine on a sticky stage, one sentence per screen -->
-  <section class="stage" aria-label="How THRUM works">
-    <div class="stage__visual" aria-hidden="true">
-      <img class="stage__poster" src="media/machine-reveal-poster.jpg" alt="">
-      <canvas id="machine"></canvas>
-    </div>
+  <main id="main">
 
-    <div class="stage__steps">
-      <div class="step step--hero" data-step="0">
-        <h1 class="display">Your afternoon,<br>dosed.</h1>
-        <p class="lede">A home machine that mixes your supplement shot from how you slept and trained, and tells you why. Ready before the 15:30 dip.</p>
-        <form class="capture" id="join" novalidate>
-          <div class="capture__bar">
-            <label class="sr" for="email-hero">Email</label>
-            <input id="email-hero" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.ch" required>
-            <button class="btn btn--primary" type="submit">Join the waitlist</button>
-          </div>
-          <label class="capture__consent"><input type="checkbox" name="consent" value="yes"> <span>Email me about THRUM and the prototype test.</span></label>
+    <!-- 01 HERO -->
+    <section class="hero" id="top">
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/img/hero-machine-poster.webp" aria-hidden="true">
+        <source src="assets/video/hero-machine.mp4" type="video/mp4">
+      </video>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-inner wrap">
+        <p class="eyebrow">Sharp today. Ready tomorrow.</p>
+        <h1>Your watch already knows.<br><span class="accent">Now your drink does too.</span></h1>
+        <p class="lead">THRUM turns last night's sleep and training into today's afternoon shot, mixed fresh in your cup, with a reason for every dose.</p>
+        <form class="quick-form js-signup" data-source="hero" novalidate>
+          <label class="sr-only" for="hero-email">Email address</label>
+          <input id="hero-email" name="email" type="email" autocomplete="email" placeholder="Your email" required>
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <p class="capture__status" role="status" aria-live="polite"></p>
+          <button class="btn" type="submit">Join the waitlist</button>
+          <p class="form-note">Free. Updates about the Zurich pilot only. Unsubscribe anytime.</p>
+          <p class="form-status" role="status" aria-live="polite"></p>
         </form>
-        <p class="count" id="count" hidden></p>
-        <p class="hint">Drag the machine to turn it.</p>
+      </div>
+      <a class="scroll-cue" href="#problem" aria-label="Scroll to the story"><span></span></a>
+    </section>
+
+    <!-- 02 PROBLEM -->
+    <section class="chapter" id="problem">
+      <div class="wrap narrow">
+        <p class="eyebrow reveal">The problem</p>
+        <h2 class="display reveal">Tuesday, 15:30.<br>You read the same email<br>for the third time.</h2>
       </div>
 
-      <div class="step" data-step="1">
-        <h2 class="headline">It reads your night.</h2>
-        <p>Sleep, recovery and training from Garmin or Apple Health. No watch? Three quick questions on your phone.</p>
-        <dl class="readout">
-          <div><dt>Sleep</dt><dd class="num">5 h 40</dd></div>
-          <div><dt>HRV</dt><dd class="num">58 ms</dd></div>
-          <div><dt>Training</dt><dd class="num">45 min</dd></div>
-        </dl>
+      <figure class="bleed reveal">
+        <img src="assets/img/desk.webp" alt="A young professional at his desk in Zurich, rubbing his eyes in the afternoon" loading="lazy" width="1280" height="720">
+      </figure>
+
+      <div class="wrap stats">
+        <div class="stat reveal"><span class="num" data-count="66">0</span><span class="pct">%</span>
+          <p>lose focus between 12:00 and 18:00.</p></div>
+        <div class="stat reveal"><span class="num" data-count="84">0</span><span class="pct">%</span>
+          <p>had at least one bad night recently.</p></div>
+        <div class="stat reveal"><span class="num" data-count="56">0</span><span class="pct">%</span>
+          <p>of supplement users dose by guesswork or the one-size label.</p></div>
       </div>
+      <p class="wrap source reveal">THRUM survey, n = 38, Zurich, October 2026.</p>
 
-      <div class="step" data-step="2">
-        <h2 class="headline">It picks your dose. And says why.</h2>
-        <p>Eight powder cartridges, a hard limit on each. Tap one to turn the drum.</p>
-        <div class="cartridges" role="radiogroup" aria-label="Cartridges">
-          <button type="button" role="radio" aria-checked="true" data-cart="57" style="--p:var(--powder-amber)"><i></i>Caffeine <span class="num">40 mg</span></button>
-          <button type="button" role="radio" aria-checked="false" data-cart="56" style="--p:var(--powder-ice)"><i></i>Electrolytes <span class="num">500 mg</span></button>
-          <button type="button" role="radio" aria-checked="false" data-cart="54" style="--p:var(--powder-mint)"><i></i>Magnesium <span class="num">300 mg</span></button>
-          <button type="button" role="radio" aria-checked="false" data-cart="53" style="--p:var(--powder-chalk)"><i></i>Creatine <span class="num">3 g</span></button>
-        </div>
-        <p class="why" id="why"><b>Why:</b> 5 h 40 of sleep, so a small dose of caffeine. Early enough to sleep well tonight.</p>
-        <p class="fine">Example shot. Our doses are still being checked.</p>
-      </div>
-
-      <div class="step" data-step="3">
-        <h2 class="headline">One tap. Your shot, to go.</h2>
-        <p>The drum turns, the powders drop, and your to-go cup is ready for the office or uni.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="film" aria-label="Rendered film of the machine">
-    <video src="media/machine-mixing-4s.mp4" poster="media/machine-mixing-poster.jpg" muted loop playsinline autoplay preload="metadata"></video>
-    <p class="film__note">Rendered from the Fusion model our team designed.</p>
-  </section>
-
-  <!-- Chapter 2 · THRUM Red: the problem in three numbers -->
-  <section class="chapter chapter--red" aria-labelledby="why-h">
-    <div class="wrap">
-      <h2 class="headline" id="why-h">Why the afternoon needs a better plan.</h2>
-      <div class="facts">
-        <div class="fact"><span class="fact__value num">66<small>%</small></span><span>are least focused between 12:00 and 18:00.</span></div>
-        <div class="fact"><span class="fact__value num">56<small>%</small></span><span>of supplement users dose by guess or by the label.</span></div>
-        <div class="fact"><span class="fact__value num">54<small>%</small></span><span>of tracker users did nothing after their last sleep score.</span></div>
-      </div>
-      <p class="source">Our survey, 38 people, Zurich, October 2026.</p>
-    </div>
-  </section>
-
-  <!-- Chapter 3 · Daylight: prototype, questions, final sign-up -->
-  <section class="chapter chapter--day" aria-label="More about THRUM">
-    <div class="wrap day">
-      <div class="proto">
+      <div class="wrap split reveal">
+        <img src="assets/img/clutter.webp" alt="A table crowded with supplement tubs, pills, an energy drink and coffee" loading="lazy" width="1280" height="720">
         <div>
-          <p class="label">In testing</p>
-          <h2 class="title-lg">Try the prototype</h2>
-          <p>The clickable THRUM app goes live here after our test round. People on the waitlist get the link first.</p>
+          <h3>So you guess.</h3>
+          <p>A third coffee. Maybe magnesium. Some creatine because a podcast said so. Every day, the same guess, from a shelf of tubs that never know how you slept.</p>
         </div>
-        <a class="btn btn--secondary" id="proto-link" href="#" target="_blank" rel="noopener" hidden>Open the prototype</a>
       </div>
+    </section>
 
-      <div class="faq">
-        <h2 class="title-lg">Questions</h2>
-        <details><summary>Do I need a smartwatch?</summary><p>No. THRUM reads Garmin and Apple Health, and works without any tracker through a 30-second check-in.</p></details>
-        <details><summary>What will it cost?</summary><p>We plan a one-time price for the machine and a monthly powder plan, with a cheaper starter plan. People on the waitlist hear the price first.</p></details>
-        <details><summary>What happens with my data?</summary><p>We read only what the dose needs, with your consent, and you can see and delete everything. Your email is used for THRUM updates only.</p></details>
+    <!-- 03 THE GAP (word-by-word scroll statement) -->
+    <section class="gap" id="gap">
+      <div class="gap-sticky">
+        <div class="gap-media" aria-hidden="true">
+          <img src="assets/img/watch.webp" alt="" loading="lazy">
+          <img src="assets/img/glass.webp" alt="" loading="lazy">
+        </div>
+        <p class="gap-text wrap narrow js-words">Your watch scored your night at 06:40. Sleep, HRV, stress, recovery: all measured. And what changed in your glass? <em>Nothing.</em></p>
       </div>
+    </section>
 
-      <div class="final">
-        <h2 class="headline">Be first in line.</h2>
-        <form class="capture" id="join-2" novalidate>
-          <div class="capture__bar">
-            <label class="sr" for="email-final">Email</label>
-            <input id="email-final" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.ch" required>
-            <button class="btn btn--primary" type="submit">Join the waitlist</button>
+    <div class="wrap narrow chapter-tight">
+      <p class="big-claim reveal">The data never reaches the glass.<br><span class="muted">THRUM closes that gap.</span></p>
+      <p class="source reveal">7 of the 13 tracker wearers in our survey did nothing after their last sleep score.</p>
+    </div>
+
+    <!-- 04 HOW IT WORKS (pinned steps) -->
+    <section class="how" id="how">
+      <div class="how-sticky">
+        <div class="wrap how-grid">
+          <div class="how-copy">
+            <p class="eyebrow">How it works</p>
+            <h2>Three steps.<br>Zero guessing.</h2>
+            <ol class="steps">
+              <li class="step is-active" data-step="0">
+                <span class="time">06:40</span>
+                <h3>Your night, measured</h3>
+                <p>Your watch scores your sleep, HRV and recovery. No watch? A three-tap check-in takes 20 seconds.</p>
+              </li>
+              <li class="step" data-step="1">
+                <span class="time">06:41</span>
+                <h3>Today's shot, planned</h3>
+                <p>THRUM reads the data and plans your afternoon shot from up to eight powders. Short night? Less caffeine, more calm.</p>
+              </li>
+              <li class="step" data-step="2">
+                <span class="time">15:30</span>
+                <h3>Mixed live, explained</h3>
+                <p>Tap once. THRUM doses and mixes in your cup in 5 to 10 seconds, and the screen tells you why each dose is there. Caffeine stops at 16:00, so tonight's sleep stays yours.</p>
+              </li>
+            </ol>
+            <div class="how-progress" aria-hidden="true"><span></span></div>
           </div>
-          <label class="capture__consent"><input type="checkbox" name="consent" value="yes"> <span>Email me about THRUM and the prototype test.</span></label>
+          <div class="how-visual" aria-hidden="true">
+            <img class="how-img is-active" data-step="0" src="assets/img/night.webp" alt="" loading="lazy">
+            <img class="how-img" data-step="1" src="assets/img/julian.webp" alt="" loading="lazy">
+            <img class="how-img" data-step="2" src="assets/img/shot.webp" alt="" loading="lazy">
+            <div class="phone-card" data-step-card>
+              <span class="pc-label">Today · 15:30 shot</span>
+              <span class="pc-line"><b>Sleep 5 h 40</b> · recovery 34%</span>
+              <span class="pc-line">Caffeine <b>30 mg</b> · capped after a short night</span>
+              <span class="pc-line">L-theanine <b>150 mg</b> · for a calm focus</span>
+              <span class="pc-line">Electrolytes <b>400 mg</b> · after yesterday's session</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 MACHINE (scroll-scrubbed video) -->
+    <section class="machine" id="machine">
+      <div class="machine-sticky">
+        <video class="scrub" muted playsinline preload="none" poster="assets/img/machine-push-scrub-poster.webp" data-src="assets/video/machine-push-scrub.mp4" aria-hidden="true"></video>
+        <div class="machine-shade" aria-hidden="true"></div>
+        <div class="machine-copy wrap">
+          <p class="eyebrow">The machine</p>
+          <h2>A design object<br>for your kitchen counter.</h2>
+        </div>
+        <ul class="callouts wrap" aria-label="Machine features">
+          <li data-at="0.25"><b>8 powder slots</b><span>Seven actives and one flavor, sealed and dry.</span></li>
+          <li data-at="0.5"><b>5 to 10 seconds</b><span>Dosed and mixed right in your cup.</span></li>
+          <li data-at="0.75"><b>A screen that explains</b><span>Every dose comes with one sentence on why.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 06 BUILT FOR REAL -->
+    <section class="chapter" id="prototype">
+      <div class="wrap split reverse">
+        <div class="video-frame reveal">
+          <video src="assets/video/prototype.mp4" poster="assets/img/prototype-poster.webp" muted loop playsinline preload="none" data-autoplay aria-label="The working THRUM prototype turning its powder drum"></video>
+        </div>
+        <div class="reveal">
+          <p class="eyebrow">Not a render</p>
+          <h2>We built it.</h2>
+          <p>The machine is real. We designed and 3D-printed the prototype ourselves in Zurich: an eight-slot powder drum, a dosing screw and a touch screen, driven by our own app and firmware.</p>
+          <p class="muted">The pilot version is what we're building next, and the waitlist decides who gets one first.</p>
+        </div>
+      </div>
+      <figure class="wrap reveal">
+        <img class="rounded" src="assets/img/prototype-kitchen.webp" alt="The THRUM prototype on a kitchen counter next to a coffee machine" loading="lazy" width="960" height="540">
+      </figure>
+    </section>
+
+    <!-- 07 EVIDENCE -->
+    <section class="chapter evidence" id="evidence">
+      <div class="wrap narrow">
+        <p class="eyebrow reveal">Built on what people told us</p>
+        <h2 class="reveal">We asked first.<br>Then we changed our minds.</h2>
+        <p class="reveal muted">38 survey answers and 6 interviews in Zurich, autumn 2026. They proved us wrong four times, and THRUM is better for it.</p>
+      </div>
+      <div class="wrap cards">
+        <article class="card reveal"><span class="was">We thought</span><p>Athletes training for races.</p><span class="now">Now</span><p><b>Focus at work.</b> 22 of 38 want it; only 2 named races.</p></article>
+        <article class="card reveal"><span class="was">We thought</span><p>People would rent the machine.</p><span class="now">Now</span><p><b>You buy it once.</b> Renting came last.</p></article>
+        <article class="card reveal"><span class="was">We thought</span><p>Everyone wears a tracker.</p><span class="now">Now</span><p><b>A 20-second check-in works too.</b> One in three wears one.</p></article>
+        <article class="card reveal"><span class="was">We thought</span><p>A subscription for everyone.</p><span class="now">Now</span><p><b>Refill packs, no contract.</b> A plan stays optional.</p></article>
+      </div>
+    </section>
+
+    <!-- 08 PRICING -->
+    <section class="chapter" id="pricing">
+      <div class="wrap narrow center">
+        <p class="eyebrow reveal">Pricing</p>
+        <h2 class="reveal">Buy it once.<br>Refill when you want.</h2>
+      </div>
+      <div class="wrap prices">
+        <article class="price reveal">
+          <h3>The machine</h3>
+          <p class="amount">CHF 199</p>
+          <p class="per">paid once</p>
+          <p>Eight slots, touch screen, app included. Yours to keep.</p>
+        </article>
+        <article class="price featured reveal">
+          <h3>Refill pack</h3>
+          <p class="amount">CHF 29</p>
+          <p class="per">for 20 shots</p>
+          <p>Our default. No contract, reorder when you run low.</p>
+        </article>
+        <article class="price reveal">
+          <h3>Daily plan</h3>
+          <p class="amount">CHF 69</p>
+          <p class="per">per month</p>
+          <p>Optional. Two shots a day, refills sent automatically, cancel anytime.</p>
+        </article>
+      </div>
+      <p class="wrap source center reveal">Planned launch prices for the Zurich pilot. Nothing to pay now.</p>
+    </section>
+
+    <!-- 09 FAQ -->
+    <section class="chapter faq" id="faq">
+      <div class="wrap narrow">
+        <h2 class="reveal">Questions</h2>
+        <details class="reveal"><summary>Do I need a smartwatch?</summary>
+          <p>No. THRUM reads sleep and training data from the big watches and health apps if you have one. Without one, a three-tap check-in in the app takes about 20 seconds.</p></details>
+        <details class="reveal"><summary>Is it safe? Is this medical advice?</summary>
+          <p>THRUM is not a medical device and makes no medical claims. Every powder has a daily upper limit, caffeine is counted from all sources against the EU guideline of 400 mg a day, and caffeine stops at 16:00. If you take medication or are pregnant, ask your doctor first.</p></details>
+        <details class="reveal"><summary>What happens with my data?</summary>
+          <p>Your health data is used only to plan your shots. We don't sell it and don't show ads. You can delete your account and data at any time.</p></details>
+        <details class="reveal"><summary>When can I get one?</summary>
+          <p>We start with a pilot of 100 machines in Zurich homes. People on the waitlist hear first and get the first places.</p></details>
+        <details class="reveal"><summary>How is this different from a multivitamin or a blood-test formula?</summary>
+          <p>A tub or a monthly formula gives you the same dose every day. THRUM changes your dose daily from last night's data, and tells you why.</p></details>
+      </div>
+    </section>
+
+    <!-- 10 JOIN -->
+    <section class="join" id="join">
+      <video class="join-video" muted loop playsinline preload="none" poster="assets/img/closing-poster.webp" data-src="assets/video/closing.mp4" data-autoplay aria-hidden="true"></video>
+      <div class="join-shade" aria-hidden="true"></div>
+      <div class="wrap join-inner">
+        <p class="eyebrow">Zurich pilot · 100 machines</p>
+        <h2>Be sharp at 15:30.<br><span class="accent">And still asleep by 23:00.</span></h2>
+        <form class="join-form js-signup" data-source="join" novalidate>
+          <div class="field">
+            <label for="join-email">Email address</label>
+            <input id="join-email" name="email" type="email" autocomplete="email" placeholder="you@example.ch" required>
+          </div>
+          <div class="field">
+            <label for="join-name">First name <span class="opt">(optional)</span></label>
+            <input id="join-name" name="name" type="text" autocomplete="given-name" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="join-goal">What do you want THRUM for? <span class="opt">(optional)</span></label>
+            <select id="join-goal" name="moment">
+              <option value="">Choose one</option>
+              <option>Afternoon focus at work</option>
+              <option>Training and recovery</option>
+              <option>Better sleep, less caffeine</option>
+              <option>Just curious</option>
+            </select>
+          </div>
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <p class="capture__status" role="status" aria-live="polite"></p>
+          <label class="check">
+            <input type="checkbox" name="newsletter" value="yes">
+            <span>Also send me the THRUM newsletter: what we build, test and learn, about once a month.</span>
+          </label>
+          <button class="btn btn-lg" type="submit">Join the waitlist</button>
+          <p class="form-note">By joining you agree to get emails about the waitlist and pilot. See our <a href="privacy.html">privacy notice</a>.</p>
+          <p class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
-    </div>
-    <footer class="foot wrap">
-      <span class="th-name th-name--sm">THRUM</span>
-      <p>A student project in Digital Business Innovation at the University of Zurich, HS26. THRUM is not for sale yet and makes no health claims.</p>
-    </footer>
-  </section>
-</main>
+    </section>
+  </main>
 
-<!-- Floating join bar: appears once the hero form has scrolled away -->
-<div class="dock" id="dock" aria-hidden="true">
-  <span>Waitlist open</span>
-  <button class="btn btn--primary btn--sm" type="button" data-open-sheet>Join</button>
-</div>
-
-<div class="sheet" id="sheet" hidden>
-  <div class="sheet__scrim" data-close-sheet></div>
-  <div class="sheet__card" role="dialog" aria-modal="true" aria-labelledby="sheet-h">
-    <div class="sheet__grab" aria-hidden="true"></div>
-    <div class="sheet__view" data-view="join">
-      <h3 class="title" id="sheet-h">Join the THRUM waitlist</h3>
-      <p class="muted">We email you when the prototype test opens in Zurich.</p>
-      <form class="capture" id="join-sheet" novalidate>
-        <div class="capture__bar">
-          <label class="sr" for="email-sheet">Email</label>
-          <input id="email-sheet" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.ch" required>
-          <button class="btn btn--primary" type="submit">Join</button>
-        </div>
-        <label class="capture__consent"><input type="checkbox" name="consent" value="yes"> <span>Email me about THRUM and the prototype test.</span></label>
-        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="capture__status" role="status" aria-live="polite"></p>
-      </form>
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <span class="wm wm-sm" data-text="thrum">thrum</span>
+        <p class="muted">Sharp today. Ready tomorrow.<br>Made in Zurich.</p>
+      </div>
+      <ul>
+        <li><a href="https://drinkthrum.lovable.app/" rel="noopener">Explore the prototype app</a></li>
+        <li><a href="imprint.html">Imprint</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+      <p class="muted small">THRUM is in development and not for sale yet. Food supplements are not a substitute for a varied diet and a healthy lifestyle. THRUM does not diagnose, treat or prevent any disease.</p>
     </div>
-    <div class="sheet__view" data-view="more" hidden>
-      <p class="ok">✓ You're on the list.</p>
-      <h3 class="title">Two quick questions?</h3>
-      <form id="more">
-        <fieldset>
-          <legend>When would THRUM help you most?</legend>
-          <div class="choices">
-            <label><input type="radio" name="moment" value="Afternoon focus"><span>Afternoon focus</span></label>
-            <label><input type="radio" name="moment" value="Around training"><span>Around training</span></label>
-            <label><input type="radio" name="moment" value="Sleep and recovery"><span>Sleep and recovery</span></label>
-            <label><input type="radio" name="moment" value="Everyday routine"><span>Everyday routine</span></label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Would you test the prototype in Zurich?</legend>
-          <div class="choices">
-            <label><input type="radio" name="test" value="Yes"><span>Yes</span></label>
-            <label><input type="radio" name="test" value="Maybe"><span>Maybe</span></label>
-            <label><input type="radio" name="test" value="No"><span>No</span></label>
-          </div>
-        </fieldset>
-        <label class="field-label" for="name-more">First name <span>(optional)</span></label>
-        <input class="field" id="name-more" name="name" type="text" autocomplete="given-name">
-        <div class="sheet__actions">
-          <button class="btn btn--primary" type="submit">Send</button>
-          <button class="btn btn--quiet" type="button" data-close-sheet>Skip</button>
-        </div>
-      </form>
-    </div>
-  </div>
-</div>
-
-<script type="module" src="app.js"></script>
+  </footer>
 </body>
 </html>
