@@ -19,35 +19,8 @@
   }, { rootMargin: '200px 0px' });
   document.querySelectorAll('video[data-autoplay]').forEach((v) => vio.observe(v));
 
-  /* Hero: the machine video moves with the scroll (Apple-style) */
-  const stage = document.getElementById('stage');
-  const frame = stage.querySelector('.hero-frame');
-  const scrub = stage.querySelector('.hero-scrub');
-  const wide = window.matchMedia('(min-width: 901px)');
-  let target = 0, now = 0, ready = false;
-  scrub.src = scrub.dataset.src;
-  scrub.addEventListener('loadedmetadata', () => { ready = true; }, { once: true });
-  if (!wide.matches || reduced) { scrub.loop = true; scrub.addEventListener('canplay', () => { if (!reduced) scrub.play().catch(() => {}); }, { once: true }); }
-
-  function onScroll() {
-    nav.classList.toggle('scrolled', window.scrollY > 10);
-    if (!wide.matches || reduced) return;
-    const r = stage.getBoundingClientRect();
-    const p = clamp((window.innerHeight - r.top) / (r.height));
-    target = clamp((p - 0.35) / 0.6);
-    frame.style.transform = `scale(${(0.9 + 0.1 * clamp(p / 0.45)).toFixed(4)})`;
-  }
-  function loop() {
-    if (ready && wide.matches && !reduced && scrub.duration) {
-      now += (target - now) * 0.15;
-      const t = now * (scrub.duration - 0.05);
-      if (Math.abs(scrub.currentTime - t) > 0.01) scrub.currentTime = t;
-    }
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 10); }
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
   onScroll();
 
   /* Live demo: how the 15:30 shot changes */

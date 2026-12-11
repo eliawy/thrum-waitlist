@@ -79,9 +79,16 @@ p { margin: 0 0 1em; }
 .lead { font-size: clamp(1.15rem, 2vw, 1.45rem); color: var(--muted); max-width: 30em; margin: 0 auto 30px; line-height: 1.4; }
 .quick { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 500px; margin: 0 auto; }
 .quick input[type=email] { flex: 1 1 240px; }
-.hero-stage { height: 170vh; margin-top: 56px; }
-.hero-frame { position: sticky; top: 64px; height: calc(100vh - 88px); width: min(var(--wrap), 100% - 40px); margin: 0 auto; border-radius: var(--r); overflow: hidden; background: var(--dark); transform-origin: 50% 0; will-change: transform; }
-.hero-scrub { width: 100%; height: 100%; object-fit: cover; }
+.hero3d { position: relative; width: min(var(--wrap), 100% - 40px); height: min(82vh, 820px); margin: 24px auto 0; }
+.hero3d canvas { position: relative; z-index: 1; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; opacity: 0; transition: opacity 1.2s var(--ease); }
+.hero3d canvas:active { cursor: grabbing; }
+.hero3d.ready canvas { opacity: 1; }
+.hero3d-shadow { position: absolute; left: 50%; bottom: 4%; width: min(420px, 60%); height: 46px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .22), rgba(0, 0, 0, 0)); }
+.hero3d-hint { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); margin: 0; font-size: .82rem; color: var(--soft); transition: opacity .4s; }
+.hero3d.dragged .hero3d-hint { opacity: 0; }
+.hero3d-fallback { display: none; }
+.hero3d.no-3d canvas, .hero3d.no-3d .hero3d-shadow, .hero3d.no-3d .hero3d-hint { display: none; }
+.hero3d.no-3d .hero3d-fallback { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--r); }
 
 /* Inputs */
 input[type=email], input[type=text], select {
@@ -213,9 +220,7 @@ details p { color: var(--muted); padding-bottom: 18px; margin: 0; }
 @media (max-width: 900px) {
   .nav nav { display: none; }
   .hero { padding-top: 104px; }
-  .hero-stage { height: auto; margin-top: 40px; }
-  .hero-frame { position: relative; top: 0; height: auto; aspect-ratio: 4 / 5; }
-  .hero-scrub { object-position: 68% 50%; }
+  .hero3d { height: 62vh; margin-top: 8px; }
   .benefits, .prices, .trust { grid-template-columns: minmax(0, 1fr); }
   .demo, .join-grid { grid-template-columns: minmax(0, 1fr); }
   .day { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-left: 30px; }
@@ -237,7 +242,5 @@ details p { color: var(--muted); padding-bottom: 18px; margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .hero-stage { height: auto; }
-  .hero-frame { position: relative; top: 0; }
   .doses li { animation: none; }
 }

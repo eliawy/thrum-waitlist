@@ -12,6 +12,12 @@ The public THRUM homepage: one scroll page (problem, how it works, the machine, 
 2. Paste the Web app URL into `js/config.js` as `endpoint` and push.
 3. Sign-ups land in the "THRUM Waitlist" Google Sheet. Only email the newsletter to rows with Newsletter = yes.
 
+## Change the machine (new prototype)
+Everything about the machine in the hero is in `js/config.js` under `machine`:
+- **New 3D model:** export it as `.glb` (from Fusion, Onshape, Blender...), put it in `assets/models/` and point `model` to it. Keep it under about 3 MB. If it is Draco-compressed, decode it first (`npx @gltf-transform/cli copy in.glb out.glb`).
+- **No 3D model yet:** set `model: ""` and the hero shows `image` instead (a photo or render).
+The rest of the page uses photos in `assets/img/` and `assets/video/`; swap files with the same names to update them.
+
 ## Before sharing
 - Fill the highlighted placeholders in `imprint.html` and `privacy.html` (name, address, contact email, date).
 

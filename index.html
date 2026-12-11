@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/config.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+  <script type="module" src="js/hero3d.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -52,10 +54,11 @@
         </form>
         <p class="fine">Free to join. No payment. Unsubscribe anytime.</p>
       </div>
-      <div class="hero-stage" id="stage">
-        <div class="hero-frame">
-          <video class="hero-scrub" muted playsinline preload="auto" poster="assets/img/machine-push-scrub-poster.webp" data-src="assets/video/machine-push-scrub.mp4" aria-label="The THRUM machine on a counter, with eight powder cartridges and a small screen"></video>
-        </div>
+      <div class="hero3d" id="hero3d" data-model="assets/models/machine.glb">
+        <canvas aria-label="3D model of the THRUM machine. Drag to turn it."></canvas>
+        <img class="hero3d-fallback" src="assets/img/machine-window.webp" alt="The THRUM machine on a kitchen counter">
+        <div class="hero3d-shadow" aria-hidden="true"></div>
+        <p class="hero3d-hint" aria-hidden="true">Drag to turn</p>
       </div>
     </section>
 
